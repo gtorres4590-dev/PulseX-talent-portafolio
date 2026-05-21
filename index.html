@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplicación responsiva para analizar acciones, noticias y portafolio personal.">
+  <title>PulseX | Detalle de acción</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <nav class="top-nav" aria-label="Navegación principal">
+      <a class="brand" href="/" aria-label="PulseX inicio">
+        <span class="brand-mark"></span>
+        PulseX
+      </a>
+
+      <form class="ticker-search" id="ticker-search" role="search">
+        <label for="search-input">Radar</label>
+        <input id="search-input" name="query" type="search" placeholder="Busca Apple, AAPL, Tesla..." autocomplete="off">
+        <button type="submit">Buscar</button>
+        <div class="search-results" id="search-results" aria-live="polite"></div>
+      </form>
+
+      <a class="portfolio-pill" href="#portfolio-panel">
+        Portafolio
+        <span id="portfolio-count">0</span>
+      </a>
+    </nav>
+
+    <main>
+      <section class="hero-grid" aria-labelledby="stock-title">
+        <div class="stock-intro">
+          <p class="eyebrow" id="exchange-label">Live feed / NASDAQ</p>
+          <h1 id="stock-title">Apple Inc. <span>AAPL</span></h1>
+          <p class="stock-summary" id="stock-summary">
+            Ecosistema de hardware, servicios y software con flujos de caja defensivos y exposición creciente a IA on-device.
+          </p>
+        </div>
+
+        <aside class="price-card" aria-label="Precio actual">
+          <span>Precio actual</span>
+          <strong id="stock-price">$214.24</strong>
+          <p class="positive" id="stock-change">▲ +1.82% hoy</p>
+          <button class="primary-action" id="add-to-portfolio">Añadir al portafolio</button>
+        </aside>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel chart-panel" aria-labelledby="chart-title">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Momentum stream</p>
+              <h2 id="chart-title">Gráfico de precios</h2>
+            </div>
+            <div class="range-tabs" role="tablist" aria-label="Rango temporal">
+              <button class="active" type="button" data-range="1H">1H</button>
+              <button type="button" data-range="4H">4H</button>
+              <button type="button" data-range="1D">1D</button>
+              <button type="button" data-range="1W">1W</button>
+            </div>
+          </div>
+
+          <div class="chart-stage">
+            <svg class="line-chart" id="line-chart" viewBox="0 0 900 380" role="img" aria-label="Gráfico dinámico de precio">
+              <defs>
+                <filter id="chart-glow">
+                  <feGaussianBlur stdDeviation="4" result="blur"/>
+                  <feMerge>
+                    <feMergeNode in="blur"/>
+                    <feMergeNode in="SourceGraphic"/>
+                  </feMerge>
+                </filter>
+                <linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#39f5ff" stop-opacity=".28"/>
+                  <stop offset="100%" stop-color="#39f5ff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path class="chart-grid" d="M50 76H850M50 152H850M50 228H850M50 304H850"/>
+              <path class="chart-area" id="chart-area" fill="url(#chart-fill)"></path>
+              <path class="chart-line" id="chart-line" filter="url(#chart-glow)"></path>
+              <path class="chart-benchmark" id="chart-benchmark"></path>
+            </svg>
+          </div>
+
+          <div class="chart-footer">
+            <span id="range-label">Rango seleccionado: 1H</span>
+            <span>Datos simulados para prototipo</span>
+          </div>
+        </article>
+
+        <aside class="panel metrics-panel" aria-labelledby="metrics-title">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Signal deck</p>
+              <h2 id="metrics-title">Métricas clave</h2>
+            </div>
+          </div>
+          <dl class="metrics-list" id="metrics-list"></dl>
+        </aside>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel analysis-panel" aria-labelledby="analysis-title">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Fundamental scan</p>
+              <h2 id="analysis-title">Análisis fundamental</h2>
+            </div>
+            <span class="score-badge" id="score-badge">Score 82</span>
+          </div>
+          <div class="analysis-copy" id="analysis-copy"></div>
+        </article>
+
+        <section class="panel news-panel" aria-labelledby="news-title">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">News pulse</p>
+              <h2 id="news-title">Noticias recientes</h2>
+            </div>
+            <a href="#news-title">Feed completo</a>
+          </div>
+          <div class="news-list" id="news-list"></div>
+        </section>
+      </section>
+
+      <section class="panel portfolio-panel" id="portfolio-panel" aria-labelledby="portfolio-title">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Mi vault</p>
+            <h2 id="portfolio-title">Portafolio personal</h2>
+          </div>
+          <button class="ghost-action" id="clear-portfolio" type="button">Limpiar</button>
+        </div>
+        <div class="portfolio-list" id="portfolio-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

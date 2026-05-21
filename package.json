@@ -1,0 +1,24 @@
+{
+  "name": "pulsex-stock-app",
+  "version": "1.0.0",
+  "description": "Aplicación web responsiva para detalle de acciones, análisis, noticias y portafolio personal.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "stocks",
+    "portfolio",
+    "railway",
+    "frontend"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
